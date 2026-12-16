@@ -1,7 +1,7 @@
 {
   "name": "ai-chat-bot",
   "version": "1.0.0",
-  "description": "A simple web chat bot powered by Claude",
+  "description": "A simple web chat bot powered by Google Gemini",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -18,7 +18,7 @@
   },
   "homepage": "https://github.com/TheGaneshPatil11/demo#readme",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.21.0",
+    "@google/genai": "^3.10.0",
     "express": "^5.3.0"
   },
   "type": "module",
