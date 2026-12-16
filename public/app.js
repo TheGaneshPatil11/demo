@@ -1,4 +1,4 @@
-// Conversation history, in the shape the Claude API expects.
+// Conversation history, in the shape the Gemini API expects.
 // It lives only in this tab: reloading the page starts a new chat.
 let history = [];
 let busy = false;
@@ -64,7 +64,7 @@ async function* readEvents(response) {
 async function send(text) {
   setBusy(true);
   addMessage("user", text);
-  const pending = [...history, { role: "user", content: text }];
+  const pending = [...history, { role: "user", parts: [{ text }] }];
 
   const bubble = addMessage("assistant pending");
   let reply = "";
@@ -74,7 +74,7 @@ async function send(text) {
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: pending }),
+      body: JSON.stringify({ contents: pending }),
     });
     if (!response.ok) throw new Error(`Server error (${response.status})`);
 
@@ -85,12 +85,12 @@ async function send(text) {
         messagesEl.scrollTop = messagesEl.scrollHeight;
       } else if (event === "done") {
         finished = true;
-        if (data.stopReason === "refusal") {
+        if (!reply) {
           bubble.remove();
-          addMessage("error", "Claude declined to answer that. Try rephrasing.");
+          addMessage("error", "Gemini didn't answer that. Try rephrasing.");
         } else {
-          // Keep the user turn and Claude's full reply in the history.
-          history = [...pending, { role: "assistant", content: data.content }];
+          // Keep the user turn and Gemini's full reply in the history.
+          history = [...pending, { role: "model", parts: data.parts }];
         }
       } else if (event === "error") {
         throw new Error(data.message);
