@@ -1,0 +1,28 @@
+{
+  "name": "ai-chat-bot",
+  "version": "1.0.0",
+  "description": "A simple web chat bot powered by Claude",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheGaneshPatil11/demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/TheGaneshPatil11/demo/issues"
+  },
+  "homepage": "https://github.com/TheGaneshPatil11/demo#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "express": "^5.3.0"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  }
+}
