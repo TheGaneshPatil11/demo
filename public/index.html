@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Chat Bot</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>AI Chat Bot</h1>
+      <button id="new-chat" type="button">New chat</button>
+    </header>
+
+    <main id="messages" aria-live="polite">
+      <p class="empty" id="empty">Ask me anything to get started.</p>
+    </main>
+
+    <form id="composer">
+      <textarea
+        id="input"
+        rows="1"
+        placeholder="Type a message… (Enter to send, Shift+Enter for a new line)"
+        aria-label="Message"
+        required
+      ></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+
+    <script src="app.js"></script>
+  </body>
+</html>
